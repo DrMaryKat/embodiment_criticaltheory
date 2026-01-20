@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2: Embodiment & Critical Theory | EDL 599</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-purple: #4a1c6b;
+            --royal-purple: #6b2d8b;
+            --soft-purple: #8b5aa8;
+            --lavender: #b794c7;
+            --gold: #c9a227;
+            --light-gold: #e6c85a;
+            --cream: #faf8f5;
+            --warm-white: #fffef9;
+            --text-dark: #2d2438;
+            --text-muted: #5a4d66;
+            --border-light: rgba(74, 28, 107, 0.12);
+            --success-green: #2d8b4e;
+            --info-blue: #2d6b8b;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Source Serif 4', 'Times New Roman', Georgia, serif;
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--deep-purple);
+            color: white;
+            padding: 12px 24px;
+            z-index: 1000;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 0 0 8px 0;
+            transition: top 0.3s ease;
+        }
+
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--deep-purple) 0%, var(--royal-purple) 100%);
+            color: white;
+            padding: 3rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .week-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--deep-purple);
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .module-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+            font-weight: 700;
+            margin: 0.5rem 0;
+            line-height: 1.2;
+        }
+
+        .module-subtitle {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .epigraph {
+            font-style: italic;
+            font-size: 1.15rem;
+            opacity: 0.95;
+            margin: 1.5rem 0 0.5rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--gold);
+        }
+
+        .epigraph-source {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-left: 1.5rem;
+        }
+
+        /* Navigation */
+        .module-nav {
+            background: white;
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 1rem 1.25rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--deep-purple);
+            background: var(--cream);
+        }
+
+        .nav-link.active {
+            color: var(--deep-purple);
+            border-bottom-color: var(--gold);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+        }
+
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 20px rgba(74, 28, 107, 0.06);
+            border: 1px solid var(--border-light);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.6rem;
+            color: var(--deep-purple);
+            margin: 0 0 1.25rem 0;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2 .icon { font-size: 1.4rem; }
+
+        h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.25rem;
+            color: var(--royal-purple);
+            margin: 1.75rem 0 0.75rem 0;
+        }
+
+        h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin: 1.25rem 0 0.5rem 0;
+        }
+
+        p { margin: 0 0 1rem 0; }
+
+        /* Note Box */
+        .note-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff5d6 100%);
+            border: 1px solid var(--gold);
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .note-box .note-title {
+            font-weight: 600;
+            color: var(--deep-purple);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .note-box p { margin: 0; font-size: 0.95rem; }
+
+        /* Critical Theory Box */
+        .critical-box {
+            background: linear-gradient(135deg, #f5e6f5 0%, #efe0ef 100%);
+            border: 1px solid var(--lavender);
+            border-left: 4px solid var(--royal-purple);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .critical-box .critical-title {
+            font-weight: 600;
+            color: var(--deep-purple);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Philosopher Cards */
+        .philosopher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .philosopher-card {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .philosopher-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 28, 107, 0.12);
+        }
+
+        .philosopher-header {
+            background: linear-gradient(135deg, var(--deep-purple), var(--royal-purple));
+            color: white;
+            padding: 1.25rem;
+        }
+
+        .philosopher-header h4 {
+            color: white;
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .philosopher-header .dates {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 0.25rem;
+        }
+
+        .philosopher-body {
+            padding: 1.25rem;
+        }
+
+        .philosopher-body p {
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .key-concept {
+            background: var(--cream);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .key-concept strong {
+            color: var(--deep-purple);
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .comparison-table th {
+            background: var(--deep-purple);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--cream);
+        }
+
+        /* Concepts Grid */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .concept-card {
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 28, 107, 0.12);
+        }
+
+        .concept-card h4 {
+            color: var(--deep-purple);
+            margin: 0 0 0.75rem 0;
+            font-size: 1.1rem;
+        }
+
+        .concept-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .concept-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--royal-purple));
+            border-radius: 8px;
+            color: white;
+            font-size: 1.25rem;
+            line-height: 40px;
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Reading List */
+        .reading-category {
+            margin-bottom: 2rem;
+        }
+
+        .reading-category h4 {
+            color: var(--deep-purple);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .reading-item {
+            padding: 1rem;
+            border-left: 3px solid var(--lavender);
+            margin: 1rem 0;
+            background: var(--cream);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .reading-item.critical {
+            border-left-color: var(--royal-purple);
+            background: linear-gradient(135deg, #f5e6f5 0%, #faf5fa 100%);
+        }
+
+        .reading-title {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .reading-source {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .reading-pages {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .reading-focus {
+            background: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Activities */
+        .activity-card {
+            background: white;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .activity-header {
+            background: linear-gradient(135deg, var(--deep-purple) 0%, var(--royal-purple) 100%);
+            color: white;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .activity-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .activity-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-required { background: var(--gold); color: var(--deep-purple); }
+        .badge-critical { background: var(--royal-purple); color: white; }
+        .badge-time { background: rgba(255,255,255,0.2); color: white; }
+
+        .activity-body { padding: 1.5rem; }
+
+        .activity-purpose {
+            background: var(--cream);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        .instructions-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.25rem 0;
+            counter-reset: step;
+        }
+
+        .instructions-list li {
+            counter-increment: step;
+            padding: 0.75rem 0 0.75rem 3rem;
+            position: relative;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .instructions-list li:last-child { border-bottom: none; }
+
+        .instructions-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--royal-purple));
+            color: white;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Resources */
+        .resources-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .resource-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: white;
+            border: 2px solid var(--deep-purple);
+            color: var(--deep-purple);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .resource-btn:hover {
+            background: var(--deep-purple);
+            color: white;
+        }
+
+        .resource-btn.primary {
+            background: var(--deep-purple);
+            color: white;
+        }
+
+        .resource-btn.primary:hover {
+            background: var(--royal-purple);
+        }
+
+        /* Submission Box */
+        .submission-box {
+            background: linear-gradient(135deg, #e8f4ea 0%, #d8edd8 100%);
+            border: 1px solid #a8d5a8;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .submission-box h4 {
+            color: var(--success-green);
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .file-requirements {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .file-requirements ul {
+            margin: 0.5rem 0 0 0;
+            padding-left: 1.25rem;
+        }
+
+        .file-requirements li {
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        .submit-note {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-question {
+            background: white;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .quiz-question p {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--cream);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: #f0e8f5;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--deep-purple);
+            background: #f0e8f5;
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success-green);
+            background: #e8f4ea;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #c94a4a;
+            background: #fae8e8;
+        }
+
+        .quiz-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--deep-purple);
+        }
+
+        .quiz-feedback {
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; }
+        .quiz-feedback.correct { background: #e8f4ea; color: var(--success-green); }
+        .quiz-feedback.incorrect { background: #fae8e8; color: #c94a4a; }
+
+        .check-btn {
+            background: var(--deep-purple);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s ease;
+        }
+
+        .check-btn:hover { background: var(--royal-purple); }
+
+        /* Reflection Prompts */
+        .reflection-prompts {
+            background: linear-gradient(135deg, #f5e6f5 0%, #faf5fa 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .reflection-prompts h4 {
+            color: var(--royal-purple);
+            margin-top: 0;
+        }
+
+        .reflection-prompts ol {
+            margin: 0;
+            padding-left: 1.25rem;
+        }
+
+        .reflection-prompts li {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Discussion */
+        .discussion-card {
+            background: linear-gradient(135deg, #e8eef4 0%, #dde6ed 100%);
+            border: 1px solid #a8c5d5;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .discussion-card h3 {
+            color: var(--info-blue);
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .discussion-prompt {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .grading-info {
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .points-badge {
+            background: var(--gold);
+            color: var(--deep-purple);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Expandable */
+        .expandable {
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .expandable-header {
+            background: var(--cream);
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--deep-purple);
+            transition: background 0.2s ease;
+        }
+
+        .expandable-header:hover { background: #f0e8f5; }
+        .expandable-header::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 400;
+            transition: transform 0.3s ease;
+        }
+
+        .expandable.open .expandable-header::after { content: '−'; }
+
+        .expandable-content {
+            padding: 0 1.25rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .expandable.open .expandable-content {
+            padding: 1.25rem;
+            max-height: 3000px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 2rem 1.25rem 1.5rem; }
+            main { padding: 1.5rem 1rem 3rem; }
+            section { padding: 1.5rem; }
+            .philosopher-grid { grid-template-columns: 1fr; }
+            .concepts-grid { grid-template-columns: 1fr; }
+            .activity-header { flex-direction: column; align-items: flex-start; }
+            .nav-link { padding: 0.75rem 1rem; font-size: 0.9rem; }
+        }
+
+        @media print {
+            .module-nav, .skip-link { display: none; }
+            section { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="header-content">
+            <span class="week-badge">Week 2</span>
+            <h1 class="module-title">Embodiment & Critical Theory</h1>
+            <p class="module-subtitle">The Body as Site of Knowledge and Power</p>
+            <p class="epigraph">"The body is our general medium for having a world."</p>
+            <p class="epigraph-source">— Maurice Merleau-Ponty, <em>Phenomenology of Perception</em></p>
+        </div>
+    </header>
+
+    <nav class="module-nav" aria-label="Module navigation">
+        <div class="nav-container">
+            <a href="#overview" class="nav-link active">Overview</a>
+            <a href="#concepts" class="nav-link">Key Concepts</a>
+            <a href="#philosophers" class="nav-link">Philosophers</a>
+            <a href="#critical" class="nav-link">Critical Theory</a>
+            <a href="#activities" class="nav-link">Activities</a>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Important Note -->
+        <div class="note-box">
+            <div class="note-title">📝 Important Note for Students</div>
+            <p>You may write directly into interactive elements within this course module for your own learning and reference. However, <strong>you must copy your work and submit all documents via Blackboard</strong> for grading purposes. Work completed only within this module will not be saved or graded.</p>
+        </div>
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" aria-labelledby="overview-heading">
+            <h2 id="overview-heading"><span class="icon">📚</span> Overview</h2>
+            
+            <p>This week we turn our attention to the body—not as a biological object, but as the lived, experiencing subject through which we encounter the world. Phenomenology reveals that we don't simply <em>have</em> bodies; we <em>are</em> our bodies. Our embodiment shapes every aspect of how we perceive, understand, and navigate our worlds.</p>
+
+            <p>Building on last week's foundations, we now examine how critical theorists—particularly feminist phenomenologists—have extended classical phenomenology to show how bodies are not neutral. Our embodied experiences are profoundly shaped by gender, race, ability, and other social positions. For educational leaders, this means understanding that teachers, students, and families don't just bring their minds to school—they bring their bodies, with all the social meanings inscribed upon them.</p>
+
+            <div class="critical-box">
+                <div class="critical-title">🔮 Critical Enhancement</div>
+                <p>This week integrates critical feminist theory with classical phenomenology. You'll explore how thinkers like Simone de Beauvoir and Iris Marion Young transformed Merleau-Ponty's embodiment theory by asking: <strong>Whose body? In what social context? With what constraints?</strong></p>
+            </div>
+
+            <h3>This Week's Learning Objectives</h3>
+            <ul>
+                <li>Explain Merleau-Ponty's concept of embodiment and the lived body</li>
+                <li>Define and apply the concepts of body schema, body image, and intercorporeality</li>
+                <li>Analyze how de Beauvoir and Young extend phenomenology through feminist critique</li>
+                <li>Compare classical and critical approaches to embodiment</li>
+                <li>Reflect on how embodied experience shapes educational leadership</li>
+            </ul>
+
+            <h3>Required Readings</h3>
+            
+            <div class="reading-category">
+                <h4>📖 Core Readings (50 Concepts Text)</h4>
+                <div class="reading-item">
+                    <div class="reading-title">Body</div>
+                    <div class="reading-source">50 Concepts for a Critical Phenomenology</div>
+                    <div class="reading-pages">Pages 49-55</div>
+                    <div class="reading-focus">📌 Focus on: The distinction between body-as-object and body-as-subject</div>
+                </div>
+                <div class="reading-item">
+                    <div class="reading-title">Intercorporeality</div>
+                    <div class="reading-source">50 Concepts for a Critical Phenomenology</div>
+                    <div class="reading-pages">Pages 185-191</div>
+                    <div class="reading-focus">📌 Focus on: How bodies communicate and understand each other</div>
+                </div>
+                <div class="reading-item">
+                    <div class="reading-title">Body Schema and Body Image</div>
+                    <div class="reading-source">50 Concepts for a Critical Phenomenology</div>
+                    <div class="reading-pages">Pages 56-62</div>
+                    <div class="reading-focus">📌 Focus on: The difference between schema (practical) and image (perceptual)</div>
+                </div>
+            </div>
+
+            <div class="reading-category">
+                <h4>🔮 Critical Theory Readings</h4>
+                <div class="reading-item critical">
+                    <div class="reading-title">Introduction to The Second Sex</div>
+                    <div class="reading-source">Simone de Beauvoir (1949/2011)</div>
+                    <div class="reading-focus">📌 Focus on: "One is not born, but rather becomes, a woman"</div>
+                </div>
+                <div class="reading-item critical">
+                    <div class="reading-title">"Throwing Like a Girl"</div>
+                    <div class="reading-source">Iris Marion Young (1980)</div>
+                    <div class="reading-focus">📌 Focus on: How gender shapes bodily comportment and spatial experience</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEY CONCEPTS SECTION -->
+        <section id="concepts" aria-labelledby="concepts-heading">
+            <h2 id="concepts-heading"><span class="icon">🔑</span> Key Concepts</h2>
+            
+            <p>This week introduces essential vocabulary for understanding embodied experience. These concepts form the foundation for critical phenomenological analysis of how bodies matter in educational settings.</p>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <div class="concept-icon">🫀</div>
+                    <h4>Lived Body <em>(Leib)</em></h4>
+                    <p>The body as experienced from within—the body I <em>am</em> rather than the body I <em>have</em>. Contrasted with the objective body (Körper) studied by science.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">🧭</div>
+                    <h4>Body Schema</h4>
+                    <p>Our pre-reflective, practical sense of our body's position, capacities, and relation to space. It operates automatically, guiding movement without conscious thought.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">🪞</div>
+                    <h4>Body Image</h4>
+                    <p>Our conscious perception and representation of our body—how we see ourselves. Unlike body schema, it involves reflection and can be influenced by social messages.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">🤝</div>
+                    <h4>Intercorporeality</h4>
+                    <p>The fundamental bodily connection between people. We understand others through our bodies—reading gestures, feeling empathy, coordinating movements.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">🌍</div>
+                    <h4>Being-in-the-World</h4>
+                    <p>Heidegger's term for our fundamental embeddedness in a meaningful world. We don't observe the world from outside; we're always already engaged in it through our bodies.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon">⚖️</div>
+                    <h4>Situated Freedom</h4>
+                    <p>De Beauvoir's concept that freedom is always exercised within constraints. Our embodied situation—including gender—both enables and limits our possibilities.</p>
+                </div>
+            </div>
+
+            <div class="expandable" id="concept-quiz">
+                <div class="expandable-header">🧠 Test Your Understanding</div>
+                <div class="expandable-content">
+                    <div class="quiz-container">
+                        <div class="quiz-question" data-correct="b">
+                            <p>1. What is the key difference between body schema and body image?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="a">
+                                    <span>Body schema is about appearance; body image is about function</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="b">
+                                    <span>Body schema operates pre-reflectively; body image involves conscious perception</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="c">
+                                    <span>Body schema is biological; body image is psychological</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="c">
+                            <p>2. What does intercorporeality help explain?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="a">
+                                    <span>How we maintain our physical health</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="b">
+                                    <span>How bodies are represented in media</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="c">
+                                    <span>How we understand others through embodied connection</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+
+                        <div class="quiz-question" data-correct="a">
+                            <p>3. According to de Beauvoir, what does "situated freedom" mean?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="a">
+                                    <span>Freedom is always exercised within embodied and social constraints</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="b">
+                                    <span>We are free only in certain physical locations</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="c">
+                                    <span>Freedom depends entirely on economic status</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+                        
+                        <button class="check-btn" onclick="checkQuiz()">Check Answers</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHILOSOPHERS SECTION -->
+        <section id="philosophers" aria-labelledby="philosophers-heading">
+            <h2 id="philosophers-heading"><span class="icon">👤</span> Key Thinkers</h2>
+            
+            <p>Understanding this week's concepts requires engaging with the philosophers who developed them. Here we trace the lineage from classical phenomenology of the body to critical feminist interventions.</p>
+
+            <div class="philosopher-grid">
+                <div class="philosopher-card">
+                    <div class="philosopher-header">
+                        <h4>Maurice Merleau-Ponty</h4>
+                        <div class="dates">1908-1961 | French Philosopher</div>
+                    </div>
+                    <div class="philosopher-body">
+                        <p>Merleau-Ponty placed the body at the center of phenomenology. His <em>Phenomenology of Perception</em> (1945) argues that perception is fundamentally embodied—we don't just see with our eyes, we see with our whole body oriented in space.</p>
+                        <div class="key-concept">
+                            <strong>Key Contribution:</strong> The concept of the "lived body" as our primary mode of being-in-the-world, prior to any subject/object distinction.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-header">
+                        <h4>Simone de Beauvoir</h4>
+                        <div class="dates">1908-1986 | French Philosopher</div>
+                    </div>
+                    <div class="philosopher-body">
+                        <p>De Beauvoir's <em>The Second Sex</em> (1949) applied existential phenomenology to women's experience, showing how women are constituted as "Other" and how gender is constructed through social practices rather than biology alone.</p>
+                        <div class="key-concept">
+                            <strong>Key Contribution:</strong> "One is not born, but rather becomes, a woman"—gender as lived situation rather than biological destiny.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-header">
+                        <h4>Iris Marion Young</h4>
+                        <div class="dates">1949-2006 | American Philosopher</div>
+                    </div>
+                    <div class="philosopher-body">
+                        <p>Young extended Merleau-Ponty's phenomenology by examining how gender shapes bodily comportment, motility, and spatial experience. Her essay "Throwing Like a Girl" is a landmark in feminist phenomenology.</p>
+                        <div class="key-concept">
+                            <strong>Key Contribution:</strong> Analysis of how women's bodies are socially trained to move differently, occupying space more tentatively than men.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>From Classical to Critical: The Transformation</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Merleau-Ponty (Classical)</th>
+                        <th>De Beauvoir & Young (Critical)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>The Body</strong></td>
+                        <td>Universal structure of embodied existence</td>
+                        <td>Bodies marked by gender, race, and social position</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Body Schema</strong></td>
+                        <td>General, pre-reflective bodily awareness</td>
+                        <td>Shaped by social constraints on movement and space</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Freedom</strong></td>
+                        <td>Fundamental openness to possibility</td>
+                        <td>Situated within systems of power and oppression</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Method</strong></td>
+                        <td>Describe universal structures of experience</td>
+                        <td>Analyze how power shapes particular experiences</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- CRITICAL THEORY SECTION -->
+        <section id="critical" aria-labelledby="critical-heading">
+            <h2 id="critical-heading"><span class="icon">🔮</span> Critical Theory Enhancement</h2>
+            
+            <p>This week's critical enhancement focuses on how feminist phenomenologists have transformed our understanding of embodiment. The question shifts from "What is the body?" to "Whose body? Under what conditions?"</p>
+
+            <h3>How Does Critical Theory Enhance Phenomenology?</h3>
+            
+            <div class="critical-box">
+                <div class="critical-title">The Central Question</div>
+                <p>Merleau-Ponty described the body as "our general medium for having a world"—but he didn't ask: <strong>What happens when that medium is gendered? Racialized? Disabled? What happens when some bodies are seen as more "normal" than others?</strong></p>
+            </div>
+
+            <h4>Young's "Throwing Like a Girl": A Case Study</h4>
+            <p>In her famous essay, Iris Marion Young uses phenomenological description to analyze a common observation: girls and women often move differently than boys and men. But rather than attributing this to biology, she shows how feminine bodily comportment is <em>learned</em> through social conditioning.</p>
+
+            <div class="expandable">
+                <div class="expandable-header">Young's Three Modalities of Feminine Bodily Existence</div>
+                <div class="expandable-content">
+                    <div class="concepts-grid">
+                        <div class="concept-card">
+                            <h4>Ambiguous Transcendence</h4>
+                            <p>Women are taught to see their bodies as both subject (acting) and object (being looked at). This creates a split consciousness that inhibits full engagement with tasks.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Inhibited Intentionality</h4>
+                            <p>Women often approach physical tasks with an "I cannot" attitude before trying. The body's possibilities are experienced as limited before being tested.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Discontinuous Unity</h4>
+                            <p>Instead of using the whole body fluidly, feminine movement often isolates body parts. Throwing "like a girl" uses just the arm rather than the whole body's momentum.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Implications for Educational Leadership</h3>
+            <p>Critical phenomenology of embodiment has profound implications for how we understand schools and educational settings:</p>
+
+            <div class="reflection-prompts">
+                <h4>💭 Critical Reflection Questions</h4>
+                <ol>
+                    <li><strong>Bodily norms in schools:</strong> Whose body is treated as "normal" in your educational setting? How do dress codes, furniture, schedules, and spatial arrangements privilege certain bodies?</li>
+                    <li><strong>Movement and discipline:</strong> How are different students' bodies regulated? Who gets told to "sit still"? Who gets more physical freedom?</li>
+                    <li><strong>Intercorporeality and power:</strong> How does embodied presence communicate authority? How might your own embodied position affect interactions with teachers, students, or families?</li>
+                    <li><strong>Space and belonging:</strong> How do different people experience moving through your building? Who seems "at home" and who seems like a visitor?</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ACTIVITIES SECTION -->
+        <section id="activities" aria-labelledby="activities-heading">
+            <h2 id="activities-heading"><span class="icon">✏️</span> This Week's Activities</h2>
+            
+            <p>Complete all activities and submit them via Blackboard by the end of Week 2.</p>
+
+            <!-- Activity 1: Weekly Reflection -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h3 class="activity-title">Activity 1: Weekly Reflection (500-750 words)</h3>
+                    <div class="activity-meta">
+                        <span class="badge badge-required">Required</span>
+                        <span class="badge badge-time">⏱️ 45-60 minutes</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="activity-purpose">
+                        This reflection asks you to synthesize the week's readings and connect embodiment concepts to your educational leadership context.
+                    </div>
+
+                    <h4>Prompt:</h4>
+                    <p>Drawing on this week's readings (both core and critical), write a 500-750 word reflection addressing:</p>
+                    <ol>
+                        <li>How does Merleau-Ponty's concept of the "lived body" differ from how we typically think about bodies in educational settings?</li>
+                        <li>Choose either de Beauvoir or Young: How does their critical approach <em>enhance</em> classical phenomenology of embodiment?</li>
+                        <li>Describe one specific way that embodied experience matters in your leadership context. Use phenomenological concepts from this week.</li>
+                    </ol>
+
+                    <div class="resources-row">
+                        <a href="Week2_Reflection_Template.docx" class="resource-btn primary" download>
+                            📄 Download Reflection Template
+                        </a>
+                    </div>
+
+                    <div class="submission-box">
+                        <h4>📤 Submit Activity 1</h4>
+                        <div class="file-requirements">
+                            <strong>File Requirements:</strong>
+                            <ul>
+                                <li><strong>Format:</strong> .docx</li>
+                                <li><strong>Naming:</strong> YourLastName_Week2_Reflection.docx</li>
+                                <li><strong>Length:</strong> 500-750 words</li>
+                            </ul>
+                        </div>
+                        <p class="submit-note">Upload to Blackboard in the Week 2 Assignments folder.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 2: Critical Comparison -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h3 class="activity-title">Activity 2: Critical Theory Comparison Worksheet</h3>
+                    <div class="activity-meta">
+                        <span class="badge badge-critical">Critical</span>
+                        <span class="badge badge-time">⏱️ 30-40 minutes</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="activity-purpose">
+                        This structured worksheet helps you systematically compare how Merleau-Ponty's embodiment theory is transformed when de Beauvoir and Young add critical feminist analysis.
+                    </div>
+
+                    <h4>Instructions:</h4>
+                    <ol class="instructions-list">
+                        <li><strong>Download the worksheet</strong> — Get the comparison template below</li>
+                        <li><strong>Complete the comparison chart</strong> — For each concept, explain how it appears in classical vs. critical phenomenology</li>
+                        <li><strong>Answer the synthesis questions</strong> — Reflect on how critical theory enhances phenomenology</li>
+                        <li><strong>Apply to education</strong> — Identify implications for educational leadership</li>
+                        <li><strong>Save and submit</strong> — Save as: YourLastName_Week2_CriticalComparison.docx</li>
+                    </ol>
+
+                    <div class="resources-row">
+                        <a href="Week2_Critical_Comparison_Worksheet.docx" class="resource-btn primary" download>
+                            📄 Download Comparison Worksheet
+                        </a>
+                    </div>
+
+                    <div class="submission-box">
+                        <h4>📤 Submit Activity 2</h4>
+                        <div class="file-requirements">
+                            <strong>File Requirements:</strong>
+                            <ul>
+                                <li><strong>Format:</strong> .docx</li>
+                                <li><strong>Naming:</strong> YourLastName_Week2_CriticalComparison.docx</li>
+                            </ul>
+                        </div>
+                        <p class="submit-note">Upload to Blackboard in the Week 2 Assignments folder.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 3: Embodied Observation -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h3 class="activity-title">Activity 3: Embodied Observation Exercise</h3>
+                    <div class="activity-meta">
+                        <span class="badge badge-required">Required</span>
+                        <span class="badge badge-time">⏱️ 45-60 minutes</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="activity-purpose">
+                        Phenomenology requires careful attention to lived experience. This exercise develops your observational skills by asking you to notice embodied phenomena in your educational setting.
+                    </div>
+
+                    <h4>Instructions:</h4>
+                    <ol class="instructions-list">
+                        <li><strong>Choose a setting</strong> — Select a space in your school/district (hallway, classroom, meeting room, cafeteria)</li>
+                        <li><strong>Observe for 20-30 minutes</strong> — Pay attention to bodies: how they move, occupy space, interact</li>
+                        <li><strong>Use bracketing</strong> — Try to suspend your assumptions about what you're seeing</li>
+                        <li><strong>Record observations</strong> — Use the observation template to capture what you notice</li>
+                        <li><strong>Analyze with concepts</strong> — Apply this week's concepts (body schema, intercorporeality, etc.)</li>
+                        <li><strong>Reflect critically</strong> — Consider how power, gender, or other factors shape what you observed</li>
+                    </ol>
+
+                    <div class="resources-row">
+                        <a href="Week2_Embodied_Observation_Template.docx" class="resource-btn primary" download>
+                            📄 Download Observation Template
+                        </a>
+                    </div>
+
+                    <div class="submission-box">
+                        <h4>📤 Submit Activity 3</h4>
+                        <div class="file-requirements">
+                            <strong>File Requirements:</strong>
+                            <ul>
+                                <li><strong>Format:</strong> .docx</li>
+                                <li><strong>Naming:</strong> YourLastName_Week2_Observation.docx</li>
+                            </ul>
+                        </div>
+                        <p class="submit-note">Upload to Blackboard in the Week 2 Assignments folder.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discussion Forum -->
+            <div class="discussion-card">
+                <h3>💬 Discussion Forum: How Does Critical Theory Enhance Phenomenology?</h3>
+                
+                <p>Engage with your colleagues on this week's central question.</p>
+
+                <div class="discussion-prompt">
+                    <p><strong>Discussion Prompt:</strong></p>
+                    <p>After completing this week's readings, respond to the following in 300-400 words:</p>
+                    <ol>
+                        <li>What does critical theory (de Beauvoir, Young) <em>add</em> to Merleau-Ponty's phenomenology of embodiment?</li>
+                        <li>What might be <em>lost</em> if we only used classical phenomenology without critical enhancement?</li>
+                        <li>How might this critical approach change how you observe or understand bodies in your educational setting?</li>
+                    </ol>
+                    <p><strong>Peer Responses:</strong> Respond to <strong>TWO</strong> colleagues, building on their insights or offering alternative perspectives.</p>
+                </div>
+
+                <div class="grading-info">
+                    <div>
+                        <strong>💯 Grading:</strong> This discussion is worth <strong>25 points</strong> as part of your weekly reflection grade.
+                    </div>
+                    <span class="points-badge">25 pts</span>
+                </div>
+            </div>
+
+            <!-- Phenomenological Journal -->
+            <div class="note-box" style="margin-top: 2rem;">
+                <div class="note-title">📓 Phenomenological Journal Reminder</div>
+                <p>Continue your phenomenological journal this week. Consider documenting: moments when you became aware of your own embodiment; observations of how bodies move through educational spaces; instances of intercorporeality (bodily attunement with others); reflections on how your embodied position shapes your perceptions.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>EDL 599: Critical Phenomenology · Week 2: Embodiment & Critical Theory</p>
+        <p>Spring 2026 · Dr. M. Boudreaux · Southern Connecticut State University</p>
+    </footer>
+
+    <script>
+        // Expandable sections
+        document.querySelectorAll('.expandable').forEach(section => {
+            const header = section.querySelector('.expandable-header');
+            header.addEventListener('click', () => section.classList.toggle('open'));
+            header.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    section.classList.toggle('open');
+                }
+            });
+        });
+
+        // Navigation
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { rootMargin: '-20% 0px -80% 0px' });
+
+        sections.forEach(section => observer.observe(section));
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                const navHeight = document.querySelector('.module-nav').offsetHeight;
+                window.scrollTo({
+                    top: target.offsetTop - navHeight - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Quiz functionality
+        function checkQuiz() {
+            document.querySelectorAll('.quiz-question').forEach(question => {
+                const correct = question.dataset.correct;
+                const selected = question.querySelector('input:checked');
+                const feedback = question.querySelector('.quiz-feedback');
+                
+                question.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                });
+
+                if (selected) {
+                    const selectedOption = selected.closest('.quiz-option');
+                    if (selected.value === correct) {
+                        selectedOption.classList.add('correct');
+                        feedback.textContent = '✓ Correct!';
+                        feedback.className = 'quiz-feedback show correct';
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        feedback.textContent = '✗ Not quite. Review the concepts and try again.';
+                        feedback.className = 'quiz-feedback show incorrect';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
